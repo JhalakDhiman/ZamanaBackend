@@ -17,8 +17,7 @@ exports.clerkWebhooks = async(req, res) => {
                 {
                     const { id, email_addresses, first_name, last_name } = data;
                 
-                    if (evt.type === "user.created") {
-                      const email = email_addresses?.[0]?.email_address;
+                    const email = email_addresses?.[0]?.email_address;
                 
                       let user = await User.findOne({ clerkId: id });
                 
@@ -30,8 +29,7 @@ exports.clerkWebhooks = async(req, res) => {
                         });
                       }
                 
-                      console.log("🎉 User saved in DB:", user);
-                    }
+                    console.log("🎉 User saved in DB:", user);
                 
                     res.status(200).json({ success: true });
                     break;
