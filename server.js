@@ -10,9 +10,8 @@ const cartRoutes = require("./routes/cart");
 const orderRoutes = require("./routes/orders");
 const paymentRoutes = require("./routes/payment");
 const authRoutes = require("./routes/auth");
+const { clerkWebhooks } = require("./controllers/webhooks");
 
-// Clerk webhook route
-const clerkWebhook = require("./routes/webhooks/clerk");
 
 connectDB();
 
@@ -28,8 +27,7 @@ app.use(express.json());
 // CORS
 app.use(cors({ origin: "*", credentials: true }));
 
-// ---- Webhooks (must come BEFORE any auth) ----
-app.use("/api/webhooks", clerkWebhook);
+app.use('/webhooks',clerkWebhooks)
 
 // ---- Normal Routes ----
 app.use("/api/products", productRoutes);
